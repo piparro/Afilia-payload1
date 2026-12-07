@@ -13,7 +13,7 @@ export const defaultButtonStyle =
 export const outlineButtonStyle =
   'bg-primary/30 border-primary rounded-tl-md rounded-br-md border-solid border-2 hover:border-secondary  hover:border-solid  hover:border-2 text-primary-foreground dark:text-foreground hover:bg-secondary/20 active:bg-primary/30  active:shadow-[0_0_5px_var(--accent),0_0_3px_var(--accent),0_0_2px_#fff]'
 export const ghostButtonStyle =
-  ' text-primary-foreground dark:text-foreground hover:bg-secondary/15 active:bg-primary/15  active:inset-shadow-[0_0_10px_var(--accent),0_0_5px_var(--accent),0_0_3px_var(--accent),0_0_2px_#fff] ] rounded-tl-md rounded-br-md'
+  ' text-primary-foreground dark:text-foreground hover:bg-secondary/30 active:bg-primary/40  active:inset-shadow-[0_0_10px_var(--accent),0_0_5px_var(--accent),0_0_3px_var(--accent),0_0_2px_#fff] ] rounded-tl-md rounded-br-md'
 export const linkButtonStyle =
   'text-foreground underline-offset-4 active:underline rounded-tl-md rounded-br-md'
 
@@ -57,35 +57,94 @@ const Button: React.FC<ButtonProps> = ({
   size,
   variant,
   stars = true,
+  children,
   ...props
 }) => {
   const Comp = asChild ? Slot : 'button'
+
   const rounded =
     size === 'sm' || size === 'lg'
       ? 'rounded-tl-md rounded-br-md'
       : ''
 
-  const isGhost = variant == 'ghost'
-  const isLink = variant == 'link'
+  const isGhost = variant === 'ghost'
+  const isLink = variant === 'link'
+  const hasGlow = !isGhost && !isLink
+
+  const handlePointerMove = (
+    e: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    const el = e.currentTarget
+    const rect = el.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    el.style.setProperty('--pointer-x', `${x}px`)
+    el.style.setProperty('--pointer-y', `${y}px`)
+    el.style.setProperty(
+      '--glow-pct',
+      `${(x / rect.width) * 100}%`,
+    )
+  }
+
+  const buttonContent =
+    asChild &&
+    React.isValidElement<{ children?: React.ReactNode }>(
+      children,
+    ) ? (
+      React.cloneElement(
+        children,
+        {},
+        <>
+          {hasGlow && (
+            <span aria-hidden className="glow-btn__shine" />
+          )}
+
+          <span className="relative z-10 inline-flex items-center justify-center gap-2">
+            {children.props.children}
+          </span>
+        </>,
+      )
+    ) : (
+      <>
+        {hasGlow && (
+          <span aria-hidden className="glow-btn__shine" />
+        )}
+
+        <span className="relative z-10 inline-flex items-center justify-center gap-2">
+          {children}
+        </span>
+      </>
+    )
 
   return (
-    <div className={cn('group relative', rounded)}>
+    <div
+      className={cn(
+        'group relative transition-transform duration-200 hover:scale-102',
+        rounded,
+        hasGlow && 'glow-btn',
+      )}
+      onPointerMove={
+        hasGlow ? handlePointerMove : undefined
+      }
+    >
       <Comp
         data-slot="button"
         className={cn(
           buttonVariants({ variant, size, className }),
-          'transition-transform duration-200 group-hover:scale-105',
+          'relative',
         )}
         {...props}
-      />
+      >
+        {buttonContent}
+      </Comp>
       {!isGhost && !isLink && (
         <span
           aria-hidden
-          className="spot-ring pointer-events-none absolute inset-0 rounded-[inherit] animate-[spot_10s_linear_infinite] motion-reduce:animate-none transition-transform duration-200 group-hover:scale-105"
+          className=" pointer-events-none absolute inset-0 rounded-[inherit]  motion-reduce:animate-none "
         />
       )}
       {!isLink && stars && (
-        <div className="pointer-events-none absolute inset-0 transition-transform duration-200 group-hover:scale-105  ">
+        <div className="pointer-events-none absolute inset-0 z-20">
           <svg
             viewBox="0 0 20 20"
             aria-hidden
@@ -103,7 +162,7 @@ const Button: React.FC<ButtonProps> = ({
         </div>
       )}
       {isLink && stars && (
-        <div className="pointer-events-none absolute inset-0 transition-transform duration-200 group-hover:scale-105 ">
+        <div className="pointer-events-none absolute inset-0 z-20">
           <svg
             viewBox="0 0 20 20"
             aria-hidden
