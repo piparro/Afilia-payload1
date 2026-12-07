@@ -20,6 +20,26 @@ type Props = MediaBlockProps & {
   stars?: boolean
 }
 
+const aspectRatioClasses = {
+  native: '',
+  '1/1': 'aspect-square',
+  '4/3': 'aspect-[4/3]',
+  '3/2': 'aspect-[3/2]',
+  '16/9': 'aspect-video',
+  '21/9': 'aspect-[21/9]',
+  '3/4': 'aspect-[3/4]',
+  '2/3': 'aspect-[2/3]',
+  '9/16': 'aspect-[9/16]',
+} as const
+
+const objectFitClasses = {
+  cover: 'object-cover',
+  contain: 'object-contain',
+  fill: 'object-fill',
+  none: 'object-none',
+  'scale-down': 'object-scale-down',
+} as const
+
 export const MediaBlock: React.FC<Props> = (props) => {
   const {
     captionClassName,
@@ -39,7 +59,10 @@ export const MediaBlock: React.FC<Props> = (props) => {
   const flatImage = enableGutter
     ? 'border border-border rounded-edges-md'
     : ''
+  const aspectRatio = props.aspectRatio ?? 'native'
+  const objectFit = props.objectFit ?? 'cover'
 
+  const hasCustomRatio = aspectRatio !== 'native'
   return (
     <div
       className={cn(
@@ -52,11 +75,34 @@ export const MediaBlock: React.FC<Props> = (props) => {
     >
       {(media || staticImage) && (
         <div className="relative">
-          <Media
-            imgClassName={cn(flatImage, imgClassName)}
-            resource={media}
-            src={staticImage}
-          />
+          <div
+            className={cn(
+              'relative',
+              hasCustomRatio && [
+                aspectRatioClasses[aspectRatio],
+                'overflow-hidden',
+                enableGutter && 'rounded-edges-md',
+              ],
+            )}
+          >
+            <Media
+              fill={hasCustomRatio}
+              imgClassName={cn(
+                flatImage,
+                hasCustomRatio &&
+                  objectFitClasses[objectFit],
+                imgClassName,
+              )}
+              videoClassName={cn(
+                hasCustomRatio && [
+                  'absolute inset-0 size-full',
+                  objectFitClasses[objectFit],
+                ],
+              )}
+              resource={media}
+              src={staticImage}
+            />
+          </div>
           {stars && enableGutter && <DecorativeStars />}
         </div>
       )}

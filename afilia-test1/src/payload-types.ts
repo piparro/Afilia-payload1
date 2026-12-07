@@ -545,12 +545,17 @@ export interface ContentBlock {
  * via the `definition` "MediaBlock".
  */
 export interface MediaBlock {
-  stars?: boolean | null;
   /**
    * Disabling the gutter option will disable all other styling options. When Disabled, it makes the media take up all the usable space of its parent container.
    */
   enableGutter?: boolean | null;
+  stars?: boolean | null;
   media: string | Media;
+  aspectRatio?: ('native' | '1/1' | '4/3' | '3/2' | '16/9' | '21/9' | '3/4' | '2/3' | '9/16') | null;
+  /**
+   * How the media fills the chosen aspect ratio.
+   */
+  objectFit?: ('cover' | 'contain' | 'fill' | 'none' | 'scale-down') | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'mediaBlock';
@@ -1161,9 +1166,11 @@ export interface ContentBlockSelect<T extends boolean = true> {
  * via the `definition` "MediaBlock_select".
  */
 export interface MediaBlockSelect<T extends boolean = true> {
-  stars?: T;
   enableGutter?: T;
+  stars?: T;
   media?: T;
+  aspectRatio?: T;
+  objectFit?: T;
   id?: T;
   blockName?: T;
 }
