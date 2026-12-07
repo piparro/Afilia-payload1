@@ -7,6 +7,7 @@ import RichText from '@/components/RichText'
 import type { MediaBlock as MediaBlockProps } from '@/payload-types'
 
 import { Media } from '../../components/Media'
+import { DecorativeStars } from '@/components/DecorativeStars'
 
 type Props = MediaBlockProps & {
   breakout?: boolean
@@ -16,6 +17,7 @@ type Props = MediaBlockProps & {
   imgClassName?: string
   staticImage?: StaticImageData
   disableInnerContainer?: boolean
+  stars?: boolean
 }
 
 export const MediaBlock: React.FC<Props> = (props) => {
@@ -27,16 +29,21 @@ export const MediaBlock: React.FC<Props> = (props) => {
     media,
     staticImage,
     disableInnerContainer,
+    stars = false,
   } = props
 
   let caption
   if (media && typeof media === 'object')
     caption = media.caption
 
+  const flatImage = enableGutter
+    ? 'border border-border rounded-edges-md'
+    : ''
+
   return (
     <div
       className={cn(
-        '',
+        ' relative',
         {
           container: enableGutter,
         },
@@ -44,14 +51,14 @@ export const MediaBlock: React.FC<Props> = (props) => {
       )}
     >
       {(media || staticImage) && (
-        <Media
-          imgClassName={cn(
-            'border border-border rounded-edges-md',
-            imgClassName,
-          )}
-          resource={media}
-          src={staticImage}
-        />
+        <div className="relative">
+          <Media
+            imgClassName={cn(flatImage, imgClassName)}
+            resource={media}
+            src={staticImage}
+          />
+          {stars && enableGutter && <DecorativeStars />}
+        </div>
       )}
       {caption && (
         <div

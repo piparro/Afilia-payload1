@@ -5,6 +5,13 @@ export const MediaBlock: Block = {
   interfaceName: 'MediaBlock',
   fields: [
     {
+      name: 'stars',
+      type: 'checkbox',
+      label: 'include star decorations',
+      defaultValue: 'false',
+    },
+
+    {
       name: 'media',
       type: 'upload',
       relationTo: 'media',
