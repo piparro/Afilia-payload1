@@ -88,6 +88,21 @@
   }
 }
 
+@utility rounded-edges-sm {
+  border-top-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+@utility rounded-edges-md {
+  border-top-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+@utility rounded-edges-lg {
+  border-top-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+
 /* Moving shimmer animation */
 @keyframes glow-shimmer {
   0% {
@@ -161,6 +176,7 @@
     animation: none;
   }
 }
+
 :root {
   --background: #ddd2b5;
   --foreground: #221d1a;

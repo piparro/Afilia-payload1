@@ -30,7 +30,8 @@ export const MediaBlock: React.FC<Props> = (props) => {
   } = props
 
   let caption
-  if (media && typeof media === 'object') caption = media.caption
+  if (media && typeof media === 'object')
+    caption = media.caption
 
   return (
     <div
@@ -44,7 +45,10 @@ export const MediaBlock: React.FC<Props> = (props) => {
     >
       {(media || staticImage) && (
         <Media
-          imgClassName={cn('border border-border rounded-[0.8rem]', imgClassName)}
+          imgClassName={cn(
+            'border border-border rounded-edges-md',
+            imgClassName,
+          )}
           resource={media}
           src={staticImage}
         />
