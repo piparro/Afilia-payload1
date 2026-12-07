@@ -546,6 +546,10 @@ export interface ContentBlock {
  */
 export interface MediaBlock {
   stars?: boolean | null;
+  /**
+   * Disabling the gutter option will disable all other styling options. When Disabled, it makes the media take up all the usable space of its parent container.
+   */
+  enableGutter?: boolean | null;
   media: string | Media;
   id?: string | null;
   blockName?: string | null;
@@ -1158,6 +1162,7 @@ export interface ContentBlockSelect<T extends boolean = true> {
  */
 export interface MediaBlockSelect<T extends boolean = true> {
   stars?: T;
+  enableGutter?: T;
   media?: T;
   id?: T;
   blockName?: T;
