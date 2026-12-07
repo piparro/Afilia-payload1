@@ -91,7 +91,7 @@
 /* Moving shimmer animation */
 @keyframes glow-shimmer {
   0% {
-    transform: translateX(-50%) translateY(0%) skewX(0deg);
+    transform: translateX(-100%) translateY(0%) skewX(0deg);
     opacity: 0;
   }
 
@@ -149,7 +149,7 @@
       50%,
     color-mix(in srgb, var(--shine-right), transparent 70%)
       65%,
-    transparent 100%
+    transparent 80%
   );
 
   filter: blur(25px);
